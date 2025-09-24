@@ -5,8 +5,8 @@ WORKDIR /app
 # Copy package files
 COPY package*.json ./
 
-# Install dependencies
-RUN npm ci --only=production
+# Install dependencies (fallback if no lockfile)
+RUN if [ -f package-lock.json ]; then npm ci --only=production; else npm install --omit=dev; fi
 
 # Copy application code
 COPY . .

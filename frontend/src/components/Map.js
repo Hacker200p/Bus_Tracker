@@ -15,7 +15,7 @@ L.Icon.Default.mergeOptions({
   shadowUrl: require('leaflet/dist/images/marker-shadow.png'),
 });
 
-function MapUpdater({ buses, onBusUpdate, setStops }) {
+function MapUpdater({ buses, onBusUpdate, setStops, stops }) {
   const map = useMap();
   const [selectedRoute, setSelectedRoute] = useState(null);
   const [routes, setRoutes] = useState([]);
@@ -182,7 +182,7 @@ function Map() {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         />
         
-        <MapUpdater buses={buses} onBusUpdate={handleBusUpdate} setStops={setStops} />
+        <MapUpdater buses={buses} onBusUpdate={handleBusUpdate} setStops={setStops} stops={stops} />
         
         {/* Render buses */}
         {buses.map(bus => (

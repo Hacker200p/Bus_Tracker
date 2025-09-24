@@ -8,6 +8,8 @@ const { connectRedis, redisClient } = require('./config/redis');
 const routesRouter = require('./routes/routes');
 const busesRouter = require('./routes/buses');
 const etaRouter = require('./routes/eta');
+const schedulesRouter = require('./routes/schedules');
+const bookingsRouter = require('./routes/bookings');
 
 const app = express();
 const server = http.createServer(app);
@@ -28,6 +30,8 @@ app.use(express.json());
 app.use('/api/routes', routesRouter);
 app.use('/api/buses', busesRouter);
 app.use('/api/eta', etaRouter);
+app.use('/api/schedules', schedulesRouter);
+app.use('/api/bookings', bookingsRouter);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
